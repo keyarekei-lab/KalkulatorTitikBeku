@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Titik Beku Kimia</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    margin: 0;
+    padding: 25px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 500px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #64748b44;
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.highlight {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1d4ed8;
+}
+
+.formula {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❄️ Kalkulator Titik Beku</h1>
+<p class="subtitle">Kalkulator Sifat Koligatif Larutan</p>
+
+<label>Titik Beku Pelarut Murni (°C)</label>
+<input type="number" id="titik" value="0" step="any">
+
+<label>Konstanta Kf (°C kg/mol)</label>
+<input type="number" id="kf" value="1.86" step="any">
+
+<label>Mol zat terlarut (mol)</label>
+<input type="number" id="mol" placeholder="Contoh: 0.5" step="any">
+
+<label>Massa pelarut (gram)</label>
+<input type="number" id="massa" placeholder="Contoh: 500" step="any">
+
+<label>Faktor van't Hoff (i)</label>
+<input type="number" id="faktor" value="1" step="any">
+
+<button onclick="hitung()">Hitung Titik Beku</button>
+
+<div class="result" id="hasil">
+    <h3>Hasil Perhitungan</h3>
+    <p>Molalitas: <b id="molalitas"></b> mol/kg</p>
+    <p>Penurunan titik beku: <b id="penurunan"></b> °C</p>
+    <p>Titik beku larutan:</p>
+    <div class="highlight" id="akhir"></div>
+
+    <div class="formula">
+        <b>Rumus:</b><br>
+        ΔTf = Kf × m × i<br>
+        Tf = Tf° - ΔTf
+    </div>
+</div>
+
+<footer>
+    Media Pembelajaran Kimia<br>
+    Materi Sifat Koligatif Larutan
+</footer>
+
+</div>
+
+<script>
+function hitung() {
+
+    const titik = parseFloat(document.getElementById("titik").value);
+    const kf = parseFloat(document.getElementById("kf").value);
+    const mol = parseFloat(document.getElementById("mol").value);
+    const massa = parseFloat(document.getElementById("massa").value);
+    const faktor = parseFloat(document.getElementById("faktor").value);
+
+    if (
+        !Number.isFinite(titik) ||
+        !Number.isFinite(kf) ||
+        !Number.isFinite(mol) ||
+        !Number.isFinite(massa) ||
+        !Number.isFinite(faktor) ||
+        kf <= 0 || mol < 0 || massa <= 0 || faktor <= 0
+    ) {
+        alert("Masukkan angka yang valid!");
+        return;
+    }
+
+    const molalitas = mol / (massa / 1000);
+    const penurunan = kf * molalitas * faktor;
+    const hasil = titik - penurunan;
+
+    document.getElementById("molalitas").innerText =
+        molalitas.toFixed(4);
+
+    document.getElementById("penurunan").innerText =
+        penurunan.toFixed(4);
+
+    document.getElementById("akhir").innerText =
+        hasil.toFixed(2) + " °C";
+
+    document.getElementById("hasil").style.display = "block";
+}
+</script>
+
+</body>
+</html>
